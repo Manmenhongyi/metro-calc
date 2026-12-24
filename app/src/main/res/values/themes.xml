@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AndroidJavaApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/tile_digit</item>
+        <item name="colorPrimaryVariant">@color/metro_background</item>
+        <item name="colorOnPrimary">@color/metro_white</item>
+        <item name="colorSecondary">@color/tile_equals</item>
+        <item name="colorSecondaryVariant">@color/tile_equals</item>
+        <item name="colorOnSecondary">@color/metro_white</item>
+        <item name="android:windowBackground">@color/metro_background</item>
+        <item name="android:colorBackground">@color/metro_background</item>
+        <item name="android:statusBarColor">@color/metro_background</item>
+        <item name="android:navigationBarColor">@color/metro_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="MetroTileBase">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:textColor">@color/metro_white</item>
+        <item name="android:padding">@dimen/tile_padding</item>
+        <item name="tileTextSize">@dimen/text_key</item>
+        <item name="tileGravity">center</item>
+    </style>
+
+    <style name="MetroTileDense" parent="MetroTileBase">
+        <item name="tileTextSize">@dimen/text_key_dense</item>
+        <item name="android:padding">@dimen/tile_padding_dense</item>
+        <item name="tileDense">true</item>
+    </style>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="MetroGridLayout">
+        <attr name="numColumns" format="integer" />
+        <attr name="numRows" format="integer" />
+        <attr name="cellGap" format="dimension" />
+        <attr name="squareCells" format="boolean" />
+        <attr name="maxCellHeightRatio" format="float" />
+        <attr name="cellFixedHeight" format="dimension" />
+    </declare-styleable>
+
+    <declare-styleable name="MetroGridLayout_Layout">
+        <attr name="layout_col" format="integer" />
+        <attr name="layout_row" format="integer" />
+        <attr name="layout_colSpan" format="integer" />
+        <attr name="layout_rowSpan" format="integer" />
+    </declare-styleable>
+
+    <declare-styleable name="MetroTile">
+        <attr name="tileTextSize" format="dimension" />
+        <attr name="tileGravity" format="enum">
+            <enum name="center" value="0" />
+            <enum name="bottomLeft" value="1" />
+            <enum name="topLeft" value="2" />
+            <enum name="bottomRight" value="3" />
+            <enum name="topRight" value="4" />
+        </attr>
+        <attr name="tileDense" format="boolean" />
+        <attr name="tileAllCaps" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="MetroIconView">
+        <attr name="iconMode" format="enum">
+            <enum name="gear" value="0" />
+            <enum name="back" value="1" />
+        </attr>
+    </declare-styleable>
+</resources>

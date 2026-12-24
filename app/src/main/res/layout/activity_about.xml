@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/metro_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@color/tile_function"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+
+            <TextView
+                android:id="@+id/button_back"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:fontFamily="sans-serif-condensed"
+                android:gravity="center_vertical"
+                android:paddingEnd="16dp"
+                android:text="Back"
+                android:textColor="@color/metro_white"
+                android:textSize="@dimen/text_subtitle" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-condensed"
+                android:gravity="end"
+                android:text="@string/about_title"
+                android:textColor="@color/metro_white"
+                android:textSize="@dimen/text_title" />
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/tile_gap">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/tile_equals"
+                    android:fontFamily="sans-serif-condensed"
+                    android:padding="20dp"
+                    android:text="@string/about_version"
+                    android:textColor="@color/metro_white"
+                    android:textSize="@dimen/text_title" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/tile_gap"
+                    android:background="@color/tile_function"
+                    android:fontFamily="sans-serif-condensed"
+                    android:padding="16dp"
+                    android:text="@string/about_changelog_title"
+                    android:textColor="@color/metro_white"
+                    android:textSize="@dimen/text_key" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:background="@color/tile_digit"
+                    android:fontFamily="sans-serif-condensed"
+                    android:lineSpacingExtra="4dp"
+                    android:padding="16dp"
+                    android:text="@string/about_changelog"
+                    android:textColor="@color/metro_white"
+                    android:textSize="@dimen/text_small" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/tile_gap"
+                    android:background="@color/tile_function"
+                    android:fontFamily="sans-serif-condensed"
+                    android:padding="16dp"
+                    android:text="@string/about_libraries_title"
+                    android:textColor="@color/metro_white"
+                    android:textSize="@dimen/text_key" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:background="@color/tile_digit"
+                    android:fontFamily="sans-serif-condensed"
+                    android:lineSpacingExtra="4dp"
+                    android:padding="16dp"
+                    android:text="@string/about_libraries"
+                    android:textColor="@color/metro_white"
+                    android:textSize="@dimen/text_small" />
+
+            </LinearLayout>
+        </ScrollView>
+
+    </LinearLayout>
+
+</FrameLayout>

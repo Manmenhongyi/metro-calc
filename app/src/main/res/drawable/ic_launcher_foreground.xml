@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="566"
+    android:viewportHeight="566">
+    <!-- Faithful reproduction of the reference icon: yellow-green backdrop,
+         white calculator silhouette with a screen cutout and a 5x4 keypad
+         whose last row has a wide third key. Geometry traced from the
+         reference image at 1:1 pixel scale (viewport matches the source). -->
+    <!-- Green backdrop -->
+    <path
+        android:fillColor="#FF8CC63F"
+        android:pathData="M0,0 h566 v566 h-566 Z" />
+    <!-- White calculator body with screen cavity and keypad cavity -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M137,72 h297 v468 h-297 Z
+            M163,113 h244 v79 h-244 Z
+            M163,212 h244 v293 h-244 Z" />
+    <!-- Keypad keys: 5 rows x 4 columns, sharp corners, ~12px gaps.
+         Row 5 has only three keys: two normal + one wide key spanning
+         columns 3-4. -->
+    <path
+        android:fillColor="#FF8CC63F"
+        android:pathData="M172,218 h50 v50 h-50 Z
+            M234,218 h50 v50 h-50 Z
+            M296,218 h50 v50 h-50 Z
+            M358,218 h50 v50 h-50 Z
+            M172,280 h50 v50 h-50 Z
+            M234,280 h50 v50 h-50 Z
+            M296,280 h50 v50 h-50 Z
+            M358,280 h50 v50 h-50 Z
+            M172,342 h50 v50 h-50 Z
+            M234,342 h50 v50 h-50 Z
+            M296,342 h50 v50 h-50 Z
+            M358,342 h50 v50 h-50 Z
+            M172,404 h50 v50 h-50 Z
+            M234,404 h50 v50 h-50 Z
+            M296,404 h50 v50 h-50 Z
+            M358,404 h50 v50 h-50 Z
+            M172,466 h50 v39 h-50 Z
+            M234,466 h50 v39 h-50 Z
+            M296,466 h112 v39 h-112 Z" />
+</vector>

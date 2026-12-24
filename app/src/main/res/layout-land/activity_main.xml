@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/metro_background">
+
+    <LinearLayout
+        android:id="@+id/main_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/metro_background"
+        android:orientation="vertical">
+
+        <!-- WP8 pivot header: parallel page titles switch between calc and settings -->
+        <include
+            android:id="@+id/pivot_header"
+            layout="@layout/view_pivot_header" />
+
+        <!-- pages container: pages overlap so they can slide horizontally -->
+        <FrameLayout
+            android:id="@+id/page_container"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- calc page -->
+            <LinearLayout
+                android:id="@+id/page_calc"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+        <!-- Computation area: expression anchored tight above the result, bottom-right -->
+        <LinearLayout
+            android:id="@+id/display_area"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@color/tile_display"
+            android:gravity="bottom|end"
+            android:orientation="vertical">
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_expression"
+                style="@style/MetroTileBase"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/tile_display"
+                android:paddingEnd="12dp"
+                android:paddingStart="12dp"
+                android:text="@string/expression_hint"
+                android:textColor="@color/metro_muted"
+                app:tileGravity="bottomRight"
+                app:tileTextSize="@dimen/text_subtitle" />
+
+            <!-- Clearance for the result's 3D flip animation -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:background="@color/tile_display" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_display"
+                style="@style/MetroTileBase"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/tile_display"
+                android:paddingEnd="12dp"
+                android:paddingStart="12dp"
+                android:text="@string/display_initial"
+                app:tileGravity="bottomRight"
+                app:tileTextSize="@dimen/text_hero_land" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:background="@color/tile_display" />
+        </LinearLayout>
+
+        <!-- 8 x 5 scientific keypad: scientific (col 0-2) | empty column (col 3) | standard (col 4-7) -->
+        <com.mmhy.metrocalc.MetroGridLayout
+            android:id="@+id/metro_grid"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            app:cellGap="@dimen/tile_gap"
+            app:numColumns="8"
+            app:numRows="5">
+
+            <!-- Row 0: Deg Rad Grad | (empty) | C backspace % / -->
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_deg"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_deg"
+                app:layout_col="0"
+                app:layout_row="0" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_rad"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_rad"
+                app:layout_col="1"
+                app:layout_row="0" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_grad"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_grad"
+                app:layout_col="2"
+                app:layout_row="0" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_clear"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_clear"
+                app:layout_col="4"
+                app:layout_row="0" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_backspace"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_backspace"
+                app:layout_col="5"
+                app:layout_row="0" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_percent"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_percent"
+                app:layout_col="6"
+                app:layout_row="0" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_div"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_operator"
+                android:text="@string/key_div"
+                app:layout_col="7"
+                app:layout_row="0" />
+
+            <!-- Row 1: Sin Cos Tan | (empty) | 7 8 9 x -->
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_sin"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_sin"
+                app:layout_col="0"
+                app:layout_row="1" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_cos"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_cos"
+                app:layout_col="1"
+                app:layout_row="1" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_tan"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_tan"
+                app:layout_col="2"
+                app:layout_row="1" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_7"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_digit"
+                android:text="@string/key_7"
+                app:layout_col="4"
+                app:layout_row="1" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_8"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_digit"
+                android:text="@string/key_8"
+                app:layout_col="5"
+                app:layout_row="1" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_9"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_digit"
+                android:text="@string/key_9"
+                app:layout_col="6"
+                app:layout_row="1" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_mul"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_operator"
+                android:text="@string/key_mul"
+                app:layout_col="7"
+                app:layout_row="1" />
+
+            <!-- Row 2: Ln Log 10^x | (empty) | 4 5 6 - -->
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_ln"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_ln"
+                app:layout_col="0"
+                app:layout_row="2" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_log"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_log"
+                app:layout_col="1"
+                app:layout_row="2" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_ten_x"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_ten_x"
+                app:layout_col="2"
+                app:layout_row="2" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_4"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_digit"
+                android:text="@string/key_4"
+                app:layout_col="4"
+                app:layout_row="2" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_5"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_digit"
+                android:text="@string/key_5"
+                app:layout_col="5"
+                app:layout_row="2" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_6"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_digit"
+                android:text="@string/key_6"
+                app:layout_col="6"
+                app:layout_row="2" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_sub"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_operator"
+                android:text="@string/key_sub"
+                app:layout_col="7"
+                app:layout_row="2" />
+
+            <!-- Row 3: n! sqrt x^2 | (empty) | 1 2 3 + -->
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_factorial"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_factorial"
+                app:layout_col="0"
+                app:layout_row="3" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_sqrt"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_sqrt"
+                app:layout_col="1"
+                app:layout_row="3" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_square"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_square"
+                app:layout_col="2"
+                app:layout_row="3" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_1"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_digit"
+                android:text="@string/key_1"
+                app:layout_col="4"
+                app:layout_row="3" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_2"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_digit"
+                android:text="@string/key_2"
+                app:layout_col="5"
+                app:layout_row="3" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_3"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_digit"
+                android:text="@string/key_3"
+                app:layout_col="6"
+                app:layout_row="3" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_add"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_operator"
+                android:text="@string/key_add"
+                app:layout_col="7"
+                app:layout_row="3" />
+
+            <!-- Row 4: pi e x^y | (empty) | 0 (2x1) . = -->
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_pi"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_pi"
+                app:tileAllCaps="false"
+                app:layout_col="0"
+                app:layout_row="4" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_e"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_e"
+                app:tileAllCaps="false"
+                app:layout_col="1"
+                app:layout_row="4" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_power"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_function"
+                android:text="@string/key_power"
+                app:layout_col="2"
+                app:layout_row="4" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_0"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_digit"
+                android:text="@string/key_0"
+                app:layout_col="4"
+                app:layout_row="4"
+                app:layout_colSpan="2" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_dot"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_digit"
+                android:text="@string/key_dot"
+                app:layout_col="6"
+                app:layout_row="4" />
+
+            <com.mmhy.metrocalc.MetroTile
+                android:id="@+id/tile_equals"
+                style="@style/MetroTileDense"
+                android:background="@color/tile_equals"
+                android:text="@string/key_equals"
+                app:layout_col="7"
+                app:layout_row="4" />
+
+        </com.mmhy.metrocalc.MetroGridLayout>
+            </LinearLayout>
+
+            <!-- settings page -->
+            <ScrollView
+                android:id="@+id/page_settings"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                android:visibility="invisible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="24dp">
+
+                <!-- Section label, Win8 group-header style -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:fontFamily="sans-serif-condensed"
+                    android:textStyle="bold"
+                    android:text="@string/settings_section_general"
+                    android:textColor="@color/tile_equals"
+                    android:textSize="@dimen/text_subtitle" />
+
+                <!-- Wallpaper toggle: full-width Metro tile row -->
+                <LinearLayout
+                    android:id="@+id/row_wallpaper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="@dimen/tile_gap"
+                    android:background="@color/tile_digit"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingEnd="16dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-condensed"
+                            android:textStyle="bold"
+                            android:text="@string/settings_wallpaper_title"
+                            android:textColor="@color/metro_white"
+                            android:textSize="@dimen/text_subtitle" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="sans-serif-condensed"
+                            android:text="@string/settings_wallpaper_summary"
+                            android:textColor="@color/metro_muted"
+                            android:textSize="@dimen/text_small" />
+                    </LinearLayout>
+
+                    <com.mmhy.metrocalc.MetroToggle
+                        android:id="@+id/switch_wallpaper"
+                        android:layout_width="72dp"
+                        android:layout_height="32dp" />
+                </LinearLayout>
+
+                <!-- Clear history: full-width Metro tile row -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:fontFamily="sans-serif-condensed"
+                    android:textStyle="bold"
+                    android:text="@string/settings_section_history"
+                    android:textColor="@color/tile_equals"
+                    android:textSize="@dimen/text_subtitle" />
+
+                <LinearLayout
+                    android:id="@+id/row_clear_history"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="@dimen/tile_gap"
+                    android:background="@color/tile_digit"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-condensed"
+                        android:textStyle="bold"
+                        android:text="@string/settings_clear_history_title"
+                        android:textColor="@color/metro_white"
+                        android:textSize="@dimen/text_subtitle" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif-condensed"
+                        android:text="@string/settings_clear_history_summary"
+                        android:textColor="@color/metro_muted"
+                        android:textSize="@dimen/text_small" />
+                </LinearLayout>
+
+                <!-- Section label -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:fontFamily="sans-serif-condensed"
+                    android:textStyle="bold"
+                    android:text="@string/settings_section_about"
+                    android:textColor="@color/tile_equals"
+                    android:textSize="@dimen/text_subtitle" />
+
+                <!-- About: full-width Metro tile row -->
+                <LinearLayout
+                    android:id="@+id/row_about"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="@dimen/tile_gap"
+                    android:background="@color/tile_digit"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-condensed"
+                        android:textStyle="bold"
+                        android:text="@string/settings_about_title"
+                        android:textColor="@color/metro_white"
+                        android:textSize="@dimen/text_subtitle" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif-condensed"
+                        android:text="@string/settings_about_summary"
+                        android:textColor="@color/metro_muted"
+                        android:textSize="@dimen/text_small" />
+                </LinearLayout>
+
+                <!-- Developer: GitHub profile + QQ contact links -->
+                <LinearLayout
+                    android:id="@+id/row_developer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="@dimen/tile_gap"
+                    android:background="@color/tile_digit"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-condensed"
+                        android:textStyle="bold"
+                        android:text="@string/settings_developer_title"
+                        android:textColor="@color/metro_white"
+                        android:textSize="@dimen/text_subtitle" />
+
+                    <TextView
+                        android:id="@+id/link_github"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="sans-serif-condensed"
+                        android:text="@string/developer_github"
+                        android:textColor="@color/tile_equals"
+                        android:textSize="@dimen/text_small" />
+
+                    <TextView
+                        android:id="@+id/link_qq"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif-condensed"
+                        android:text="@string/developer_qq"
+                        android:textColor="@color/tile_equals"
+                        android:textSize="@dimen/text_small" />
+                </LinearLayout>
+
+            </LinearLayout>
+            </ScrollView>
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <!-- Pull-down history drawer -->
+    <include
+        android:id="@+id/history_panel"
+        layout="@layout/history_panel" />
+
+</FrameLayout>

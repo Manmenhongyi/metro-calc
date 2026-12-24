@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Authentic Windows Phone / Metro dark calculator palette -->
+    <color name="metro_background">#FF000000</color>
+    <color name="tile_display">#FF000000</color>
+    <color name="tile_digit">#FF262626</color>
+    <color name="tile_function">#FF333333</color>
+    <color name="tile_operator">#FF333333</color>
+    <color name="tile_equals">#FF8BC34A</color>
+    <color name="metro_toggle_blue">#FF2B5AD9</color>
+    <color name="metro_clear_red">#FFE53935</color>
+    <color name="metro_white">#FFFFFFFF</color>
+    <color name="metro_muted">#FF9E9E9E</color>
+    <color name="metro_preview">#FF6E6E6E</color>
+    <color name="tile_settings">#FF333333</color>
+    <color name="tile_history_bg">#FF1A1A1A</color>
+    <color name="tile_history_divider">#FF333333</color>
+</resources>
