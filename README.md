@@ -2,6 +2,8 @@
 
 参考 Windows Phone 经典计算器改造的 Metro 风格 Android 原生 Java 计算器，支持竖屏标准模式与横屏科学模式。
 
+![实机截图](docs/screenshot_calc.jpg)
+
 ## 功能与设计
 
 | 维度 | 实现 |
