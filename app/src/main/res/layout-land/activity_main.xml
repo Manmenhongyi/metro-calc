@@ -389,6 +389,7 @@
 
                 <!-- Section label, Win8 group-header style -->
                 <TextView
+                    android:id="@+id/label_general"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -448,6 +449,7 @@
 
                 <!-- Clear history: full-width Metro tile row -->
                 <TextView
+                    android:id="@+id/label_history"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
@@ -492,6 +494,7 @@
 
                 <!-- Section label -->
                 <TextView
+                    android:id="@+id/label_about"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"

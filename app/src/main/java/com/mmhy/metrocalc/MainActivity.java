@@ -156,13 +156,27 @@ public class MainActivity extends AppCompatActivity {
         engine.setOnHistoryChangedListener(store::append);
     }
 
+    /** Applies the accent color (wallpaper or classic green) to every accent
+     * element: equals key, wallpaper toggle, settings group labels and the
+     * developer contact links. */
     private void applyEqualsColor() {
+        int accent = ThemeHelper.resolveEqualsColor(this);
         if (equalsTile != null) {
-            equalsTile.setBackgroundColor(ThemeHelper.resolveEqualsColor(this));
+            equalsTile.setBackgroundColor(accent);
         }
         MetroToggle wallpaperSwitch = findViewById(R.id.switch_wallpaper);
         if (wallpaperSwitch != null) {
-            wallpaperSwitch.setAccentColor(ThemeHelper.resolveEqualsColor(this));
+            wallpaperSwitch.setAccentColor(accent);
+        }
+        int[] textAccentIds = {
+                R.id.label_general, R.id.label_history, R.id.label_about,
+                R.id.link_github, R.id.link_qq
+        };
+        for (int id : textAccentIds) {
+            TextView view = findViewById(id);
+            if (view != null) {
+                view.setTextColor(accent);
+            }
         }
     }
 

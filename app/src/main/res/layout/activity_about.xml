@@ -53,6 +53,7 @@
                 android:padding="@dimen/tile_gap">
 
                 <TextView
+                    android:id="@+id/about_version_tile"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@color/tile_equals"
