@@ -1,5 +1,7 @@
 # METRO CALC
 
+**简体中文** | [English](README.en.md)
+
 参考 Windows Phone 经典计算器改造的 Metro 风格 Android 原生 Java 计算器，支持竖屏标准模式与横屏科学模式。
 
 ![实机截图](docs/screenshot_calc.jpg)
@@ -40,7 +42,7 @@
 - `AboutActivity.java` / `HistoryStore.java` / `ThemeHelper.java` / `InsetsHelper.java` — 关于、历史 SQLite 持久化、壁纸取色、全面屏适配
 - `app/src/main/res/layout/activity_main.xml` — 竖屏标准布局
 - `app/src/main/res/layout-land/activity_main.xml` — 横屏科学布局
-- `app/src/test/java/com/mmhy/metrocalc/ExampleUnitTest.java` — 19 项单元测试
+- `app/src/test/java/com/mmhy/metrocalc/ExampleUnitTest.java` — 25 项单元测试
 
 ## 本地构建
 
