@@ -4,42 +4,64 @@
     android:height="108dp"
     android:viewportWidth="566"
     android:viewportHeight="566">
-    <!-- Faithful reproduction of the reference icon: yellow-green backdrop,
-         white calculator silhouette with a screen cutout and a 5x4 keypad
-         whose last row has a wide third key. Geometry traced from the
-         reference image at 1:1 pixel scale (viewport matches the source). -->
-    <!-- Green backdrop -->
+    <!-- Faithful reproduction of the new reference icon: white rounded
+         calculator body on the green backdrop, light-green screen, a 4x3
+         grid of green keys and a dark-green equals key spanning rows 2-3
+         in the last column. Geometry traced from the reference image
+         (cropped 1135x1108, scaled to this 566x566 viewport). -->
+    <!-- White calculator body, rounded corners ~35px -->
     <path
-        android:fillColor="#FF8CC63F"
-        android:pathData="M0,0 h566 v566 h-566 Z" />
-    <!-- White calculator body with screen cavity and keypad cavity -->
+        android:fillColor="#FFFEFEFE"
+        android:pathData="M139,96
+            h178
+            a35,35 0 0 1 35,35
+            v309
+            a35,35 0 0 1 -35,35
+            h-178
+            a35,35 0 0 1 -35,-35
+            v-309
+            a35,35 0 0 1 35,-35 Z" />
+    <!-- Light-green screen, rounded corners ~15px -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M137,72 h297 v468 h-297 Z
-            M163,113 h244 v79 h-244 Z
-            M163,212 h244 v293 h-244 Z" />
-    <!-- Keypad keys: 5 rows x 4 columns, sharp corners, ~12px gaps.
-         Row 5 has only three keys: two normal + one wide key spanning
-         columns 3-4. -->
+        android:fillColor="#FFBFE487"
+        android:pathData="M150,133
+            h282
+            a15,15 0 0 1 15,15
+            v57
+            a15,15 0 0 1 -15,15
+            h-282
+            a15,15 0 0 1 -15,-15
+            v-57
+            a15,15 0 0 1 15,-15 Z" />
+    <!-- Keypad: 4 columns x 3 rows, key ~64x54, gaps ~13-15px.
+         Column x: 134,212,288,366; rows y: 249,319,389.
+         The equals key (dark green) spans rows 2-3 in column 4. -->
     <path
-        android:fillColor="#FF8CC63F"
-        android:pathData="M172,218 h50 v50 h-50 Z
-            M234,218 h50 v50 h-50 Z
-            M296,218 h50 v50 h-50 Z
-            M358,218 h50 v50 h-50 Z
-            M172,280 h50 v50 h-50 Z
-            M234,280 h50 v50 h-50 Z
-            M296,280 h50 v50 h-50 Z
-            M358,280 h50 v50 h-50 Z
-            M172,342 h50 v50 h-50 Z
-            M234,342 h50 v50 h-50 Z
-            M296,342 h50 v50 h-50 Z
-            M358,342 h50 v50 h-50 Z
-            M172,404 h50 v50 h-50 Z
-            M234,404 h50 v50 h-50 Z
-            M296,404 h50 v50 h-50 Z
-            M358,404 h50 v50 h-50 Z
-            M172,466 h50 v39 h-50 Z
-            M234,466 h50 v39 h-50 Z
-            M296,466 h112 v39 h-112 Z" />
+        android:fillColor="#FF92CC49"
+        android:pathData="M134,249 h64 v54 h-64 Z
+            M212,249 h64 v54 h-64 Z
+            M288,249 h65 v54 h-65 Z
+            M134,319 h64 v54 h-64 Z
+            M212,319 h64 v54 h-64 Z
+            M288,319 h64 v54 h-64 Z
+            M134,389 h64 v56 h-64 Z
+            M212,389 h64 v56 h-64 Z
+            M288,389 h64 v56 h-64 Z" />
+    <!-- Equals key: column 4, spans rows 2-3, rounded ~13px -->
+    <path
+        android:fillColor="#FF5EAE37"
+        android:pathData="M379,319
+            h44
+            a13,13 0 0 1 13,13
+            v100
+            a13,13 0 0 1 -13,13
+            h-44
+            a13,13 0 0 1 -13,-13
+            v-100
+            a13,13 0 0 1 13,-13 Z" />
+    <!-- White equals bars -->
+    <path
+        android:fillColor="#FFFEFEFE"
+        android:pathData="M382,352 h37 v11 h-37 Z
+            M382,380 h37 v11 h-37 Z" />
 </vector>

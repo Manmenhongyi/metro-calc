@@ -322,7 +322,18 @@ public class MainActivity extends AppCompatActivity {
         historyList = findViewById(R.id.history_list);
         historyEmpty = findViewById(R.id.history_empty);
         findViewById(R.id.history_close).setOnClickListener(v -> hideHistory());
-        historyList.setOnItemClickListener((parent, view, position, id) -> hideHistory());
+        // Tapping an entry restores that calculation on the pad and closes
+        // the drawer; entries the engine cannot parse just close the drawer.
+        historyList.setOnItemClickListener((parent, view, position, id) -> {
+            Object item = parent.getItemAtPosition(position);
+            if (item != null && engine.restoreFromHistory(item.toString())) {
+                hideHistory();
+                renderDisplay();
+                expressionTile.pulseBreath();
+            } else {
+                hideHistory();
+            }
+        });
         historyDrawer.setDismissListener(() -> hideHistory());
 
         // System Back closes the history drawer instead of exiting the app.

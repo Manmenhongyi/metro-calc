@@ -261,7 +261,9 @@ public class CalculatorEngine {
             resultValue = value;
             confirmedResult = text;
             preview = text;
-            expressionLabel = entry;
+            // The result row already shows the confirmed value; repeating it in
+            // the expression row is redundant, so keep only the formula there.
+            expressionLabel = pretty(evaluable);
             // Keep a plain, parsable number in the expression buffer; never
             // store display text (which can contain "脳" and superscript digits).
             expression = plainNumber(value);
@@ -479,7 +481,9 @@ public class CalculatorEngine {
         resultValue = result;
         confirmedResult = value;
         preview = value;
-        expressionLabel = label + " = " + value;
+        // Keep only the formula in the expression row; the result row already
+        // shows the confirmed value.
+        expressionLabel = label;
         expression = plainNumber(result);
         confirmed = true;
         error = false;
@@ -560,6 +564,41 @@ public class CalculatorEngine {
 
     public List<String> getHistory() {
         return Collections.unmodifiableList(history);
+    }
+
+    /**
+     * Restores a previous calculation from a history entry such as
+     * "555 + 666 = 1221" or "sqrt(9) = 3": the calculator shows the original
+     * formula and the confirmed result, and can continue computing from it.
+     * Returns false when the entry does not contain a parsable result.
+     */
+    public boolean restoreFromHistory(String entry) {
+        if (entry == null) {
+            return false;
+        }
+        int eq = entry.lastIndexOf(" = ");
+        if (eq <= 0) {
+            return false;
+        }
+        String formula = entry.substring(0, eq);
+        String value = entry.substring(eq + 3).trim();
+        double result;
+        try {
+            result = Double.parseDouble(value);
+        } catch (NumberFormatException e) {
+            return false;
+        }
+        if (Double.isNaN(result) || Double.isInfinite(result)) {
+            return false;
+        }
+        error = false;
+        confirmed = true;
+        resultValue = result;
+        confirmedResult = format(result);
+        preview = confirmedResult;
+        expressionLabel = pretty(formula.replace(" ", ""));
+        expression = plainNumber(result);
+        return true;
     }
 
     // ---- Expression parsing (recursive descent, standard precedence) ----

@@ -4,8 +4,9 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Yellow-green backdrop matching the reference icon -->
+    <!-- Flat green backdrop matching the new reference icon (#92CC49);
+         the rounded-square shape is produced by the launcher mask. -->
     <path
-        android:fillColor="#FF8CC63F"
+        android:fillColor="#FF92CC49"
         android:pathData="M0,0h108v108h-108z" />
 </vector>

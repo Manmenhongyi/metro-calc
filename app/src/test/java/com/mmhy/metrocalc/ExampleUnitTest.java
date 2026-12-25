@@ -288,4 +288,42 @@ public class ExampleUnitTest {
         restored.equals();
         assertEquals("24", restored.getDisplay());
     }
+
+    @Test
+    public void expressionRowShowsFormulaOnlyAfterEquals() {
+        CalculatorEngine engine = type("555+666");
+        engine.equals();
+        assertEquals("1221", engine.getDisplay());
+        // The result row already shows the value; the expression row must
+        // not repeat it after the equals sign.
+        assertEquals("555 + 666", engine.getExpression());
+        assertFalse(engine.getExpression().contains("="));
+    }
+
+    @Test
+    public void historyEntryRestoresCalculation() {
+        CalculatorEngine engine = type("555+666");
+        engine.equals();
+        String entry = engine.getHistory().get(engine.getHistory().size() - 1);
+        assertEquals("555 + 666 = 1221", entry);
+
+        CalculatorEngine restored = new CalculatorEngine();
+        assertTrue(restored.restoreFromHistory(entry));
+        assertEquals("1221", restored.getDisplay());
+        assertEquals("555 + 666", restored.getExpression());
+        assertTrue(restored.isConfirmed());
+        // The restored state keeps the result as a parsable operand.
+        restored.setOperator(CalculatorEngine.OP_ADD);
+        restored.inputDigit("1");
+        restored.equals();
+        assertEquals("1222", restored.getDisplay());
+    }
+
+    @Test
+    public void restoreFromHistoryRejectsMalformedEntries() {
+        CalculatorEngine restored = new CalculatorEngine();
+        assertFalse(restored.restoreFromHistory(null));
+        assertFalse(restored.restoreFromHistory("no result here"));
+        assertFalse(restored.restoreFromHistory("broken = abc"));
+    }
 }
