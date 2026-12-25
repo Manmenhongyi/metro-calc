@@ -326,4 +326,52 @@ public class ExampleUnitTest {
         assertFalse(restored.restoreFromHistory("no result here"));
         assertFalse(restored.restoreFromHistory("broken = abc"));
     }
+
+    @Test
+    public void restoreFromHistoryHandlesScientificNotation() {
+        // Large results are stored with "×10" and superscript exponent digits.
+        CalculatorEngine engine = new CalculatorEngine();
+        for (char c : "57504249".toCharArray()) {
+            engine.inputDigit(String.valueOf(c));
+        }
+        engine.setOperator(CalculatorEngine.OP_MUL);
+        for (char c : "99999".toCharArray()) {
+            engine.inputDigit(String.valueOf(c));
+        }
+        engine.equals();
+        String entry = engine.getHistory().get(engine.getHistory().size() - 1);
+        // Sanity: the stored entry really uses the ×10 superscript form.
+        assertTrue(entry, entry.contains("\u00D710"));
+
+        CalculatorEngine restored = new CalculatorEngine();
+        assertTrue(restored.restoreFromHistory(entry));
+        assertTrue(restored.isConfirmed());
+        // The restored value must round-trip to the same display text.
+        assertEquals(engine.getDisplay(), restored.getDisplay());
+        // The restored result stays a parsable operand: multiplying by 1 and
+        // confirming reproduces the same scientific-notation display value.
+        restored.setOperator(CalculatorEngine.OP_MUL);
+        restored.inputDigit("1");
+        restored.equals();
+        assertEquals(engine.getDisplay(), restored.getDisplay());
+    }
+
+    @Test
+    public void restoreFromHistoryHandlesNegativeExponent() {
+        // Very small results also use scientific notation (negative exponent).
+        CalculatorEngine engine = new CalculatorEngine();
+        engine.inputDigit("1");
+        engine.setOperator(CalculatorEngine.OP_DIV);
+        for (char c : "10000000".toCharArray()) {
+            engine.inputDigit(String.valueOf(c));
+        }
+        engine.equals();
+        String entry = engine.getHistory().get(engine.getHistory().size() - 1);
+        assertTrue(entry, entry.contains("\u00D710"));
+
+        CalculatorEngine restored = new CalculatorEngine();
+        assertTrue(restored.restoreFromHistory(entry));
+        assertTrue(restored.isConfirmed());
+        assertEquals(engine.getDisplay(), restored.getDisplay());
+    }
 }

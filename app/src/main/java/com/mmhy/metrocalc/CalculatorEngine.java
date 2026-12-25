@@ -584,7 +584,7 @@ public class CalculatorEngine {
         String value = entry.substring(eq + 3).trim();
         double result;
         try {
-            result = Double.parseDouble(value);
+            result = parseDisplayNumber(value);
         } catch (NumberFormatException e) {
             return false;
         }
@@ -599,6 +599,41 @@ public class CalculatorEngine {
         expressionLabel = pretty(formula.replace(" ", ""));
         expression = plainNumber(result);
         return true;
+    }
+
+    /**
+     * Parses a display-formatted result, including the scientific notation
+     * produced by {@link #scientific(double)} such as "5.7504\u00D710\u00B9\u00B2"
+     * (mantissa, "×10", superscript exponent). Falls back to plain parsing.
+     */
+    private static double parseDisplayNumber(String value) {
+        int mul = value.indexOf(OP_MUL);
+        if (mul > 0 && value.startsWith("10", mul + 1)) {
+            String mantissa = value.substring(0, mul);
+            String exponent = value.substring(mul + 3);
+            double base = Double.parseDouble(mantissa);
+            StringBuilder exp = new StringBuilder();
+            for (int i = 0; i < exponent.length(); i++) {
+                char c = exponent.charAt(i);
+                if (c == '\u207B') {
+                    exp.append('-');
+                    continue;
+                }
+                int digit = -1;
+                for (int d = 0; d < SUPERSCRIPT.length; d++) {
+                    if (SUPERSCRIPT[d] == c) {
+                        digit = d;
+                        break;
+                    }
+                }
+                if (digit < 0) {
+                    throw new NumberFormatException("Bad exponent: " + value);
+                }
+                exp.append((char) ('0' + digit));
+            }
+            return base * Math.pow(10, Integer.parseInt(exp.toString()));
+        }
+        return Double.parseDouble(value);
     }
 
     // ---- Expression parsing (recursive descent, standard precedence) ----
