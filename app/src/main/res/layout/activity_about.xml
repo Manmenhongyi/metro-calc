@@ -26,7 +26,7 @@
                 android:fontFamily="sans-serif-condensed"
                 android:gravity="center_vertical"
                 android:paddingEnd="16dp"
-                android:text="← back"
+                android:text="back"
                 android:textColor="@color/metro_white"
                 android:textSize="@dimen/text_subtitle" />
 
