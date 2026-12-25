@@ -31,6 +31,8 @@ public class MainActivity extends AppCompatActivity {
     private HistoryDrawer historyDrawer;
     private ListView historyList;
     private TextView historyEmpty;
+    /** Raw (un-styled) history entries in display order, parallel to the adapter. */
+    private final List<String> historyRaw = new ArrayList<>();
     private int touchSlop;
     private float pullStartY;
     private boolean trackingPull;
@@ -327,10 +329,13 @@ public class MainActivity extends AppCompatActivity {
         historyEmpty = findViewById(R.id.history_empty);
         findViewById(R.id.history_close).setOnClickListener(v -> hideHistory());
         // Tapping an entry restores that calculation on the pad and closes
-        // the drawer; entries the engine cannot parse just close the drawer.
+        // the drawer. Use the raw (un-styled) entry text: MetroText.style()
+        // converts superscript exponents to spans, so the adapter's display
+        // text differs from the stored entry for scientific-notation results.
         historyList.setOnItemClickListener((parent, view, position, id) -> {
-            Object item = parent.getItemAtPosition(position);
-            if (item != null && engine.restoreFromHistory(item.toString())) {
+            String entry = position >= 0 && position < historyRaw.size()
+                    ? historyRaw.get(position) : null;
+            if (entry != null && engine.restoreFromHistory(entry)) {
                 hideHistory();
                 renderDisplay();
                 expressionTile.pulseBreath();
@@ -405,7 +410,9 @@ public class MainActivity extends AppCompatActivity {
         historyDrawer.clearAnimation();
         List<CharSequence> entries = new ArrayList<>();
         List<String> raw = engine.getHistory();
+        historyRaw.clear();
         for (int i = raw.size() - 1; i >= 0; i--) {
+            historyRaw.add(raw.get(i));
             entries.add(MetroText.style(raw.get(i)));
         }
         ArrayAdapter<CharSequence> adapter = new ArrayAdapter<>(this,

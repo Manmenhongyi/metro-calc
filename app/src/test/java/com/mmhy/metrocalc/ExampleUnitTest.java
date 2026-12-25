@@ -357,6 +357,18 @@ public class ExampleUnitTest {
     }
 
     @Test
+    public void restoreFromHistoryHandlesPlainDigitExponent() {
+        // MetroText.style() renders exponents as plain digits with spans, so
+        // the adapter's display text is "5.7504×1012" (no superscripts). The
+        // decoder must accept that form too.
+        CalculatorEngine restored = new CalculatorEngine();
+        assertTrue(restored.restoreFromHistory("57504249 \u00D7 99999 = 5.7504\u00D71012"));
+        assertTrue(restored.isConfirmed());
+        // Reformatting the restored value yields the canonical scientific form.
+        assertEquals("5.7504\u00D710\u00B9\u00B2", restored.getDisplay());
+    }
+
+    @Test
     public void restoreFromHistoryHandlesNegativeExponent() {
         // Very small results also use scientific notation (negative exponent).
         CalculatorEngine engine = new CalculatorEngine();

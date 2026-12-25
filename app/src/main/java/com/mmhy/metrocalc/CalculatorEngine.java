@@ -603,8 +603,10 @@ public class CalculatorEngine {
 
     /**
      * Parses a display-formatted result, including the scientific notation
-     * produced by {@link #scientific(double)} such as "5.7504\u00D710\u00B9\u00B2"
-     * (mantissa, "×10", superscript exponent). Falls back to plain parsing.
+     * produced by {@link #scientific(double)} such as "5.7504\u00D710\u00B9\u00B2".
+     * The exponent digits may be Unicode superscripts (raw history text) or
+     * plain ASCII digits (after MetroText.style() rendered them as spans), so
+     * both forms are accepted. Falls back to plain parsing otherwise.
      */
     private static double parseDisplayNumber(String value) {
         int mul = value.indexOf(OP_MUL);
@@ -615,8 +617,13 @@ public class CalculatorEngine {
             StringBuilder exp = new StringBuilder();
             for (int i = 0; i < exponent.length(); i++) {
                 char c = exponent.charAt(i);
-                if (c == '\u207B') {
+                if (c == '\u207B' || c == '-') {
                     exp.append('-');
+                    continue;
+                }
+                if (c >= '0' && c <= '9') {
+                    // Plain digit (exponent already de-superscripted by the UI).
+                    exp.append(c);
                     continue;
                 }
                 int digit = -1;
