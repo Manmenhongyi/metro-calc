@@ -298,7 +298,11 @@ public class MainActivity extends AppCompatActivity {
 
     /** Asks for confirmation, then wipes history from memory and database. */
     private void confirmClearHistory() {
-        androidx.appcompat.app.AlertDialog dialog = new androidx.appcompat.app.AlertDialog.Builder(this)
+        // The app uses a fixed dark Metro design; build the dialog on a dark
+        // theme overlay so it stays dark (and legible) in system light mode.
+        android.view.ContextThemeWrapper themedContext =
+                new android.view.ContextThemeWrapper(this, R.style.MetroDialog);
+        androidx.appcompat.app.AlertDialog dialog = new androidx.appcompat.app.AlertDialog.Builder(themedContext)
                 .setTitle(getString(R.string.clear_history_dialog_title))
                 .setMessage(getString(R.string.clear_history_dialog_message))
                 .setPositiveButton(getString(R.string.clear_history_confirm), (d, which) -> {

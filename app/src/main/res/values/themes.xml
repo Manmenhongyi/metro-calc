@@ -14,6 +14,33 @@
         <item name="android:windowLightStatusBar">false</item>
     </style>
 
+    <!-- Always-dark AlertDialog theme: the app is a fixed dark Metro design,
+         so dialogs must not flip to the light (white) surface when the system
+         switches to light mode. Buttons: white text on the dark surface. -->
+    <style name="MetroDialog" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="android:windowBackground">@color/tile_history_bg</item>
+        <item name="android:colorBackground">@color/tile_history_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">@color/tile_function</item>
+        <item name="colorOnPrimary">@color/metro_white</item>
+        <item name="android:textColorPrimary">@color/metro_white</item>
+        <item name="android:textColorSecondary">@color/metro_muted</item>
+        <item name="alertDialogTheme">@style/MetroAlertDialog</item>
+    </style>
+
+    <style name="MetroAlertDialog" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="android:windowBackground">@color/tile_history_bg</item>
+        <item name="android:colorBackground">@color/tile_history_bg</item>
+        <item name="buttonBarPositiveButtonStyle">@style/MetroDialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/MetroDialogButton</item>
+        <item name="android:textColorPrimary">@color/metro_white</item>
+        <item name="android:textColorSecondary">@color/metro_muted</item>
+    </style>
+
+    <style name="MetroDialogButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/metro_white</item>
+    </style>
+
     <style name="MetroTileBase">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">match_parent</item>
