@@ -394,7 +394,7 @@ public class MainActivity extends AppCompatActivity {
             entries.add(MetroText.style(raw.get(i)));
         }
         ArrayAdapter<CharSequence> adapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_1, entries);
+                R.layout.item_history, entries);
         historyList.setAdapter(adapter);
         historyEmpty.setVisibility(entries.isEmpty() ? View.VISIBLE : View.GONE);
         historyList.setVisibility(entries.isEmpty() ? View.GONE : View.VISIBLE);
